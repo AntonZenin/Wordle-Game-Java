@@ -26,7 +26,7 @@ class DictionaryTest {
 
         assertTrue(
                 dictionary.size() >= MIN_WORDS,
-                "В словаре должно быть не меньше " + MIN_WORDS + " слов, а нашли " + dictionary.size());
+                "В словаре должно быть не меньше " + MIN_WORDS + " слов, а найдено " + dictionary.size());
     }
 
     @Test
