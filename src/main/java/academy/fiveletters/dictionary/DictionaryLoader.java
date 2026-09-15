@@ -25,7 +25,7 @@ public final class DictionaryLoader {
 
         try (InputStream in = DictionaryLoader.class.getResourceAsStream(resourceName)) {
             if (in == null) {
-                throw new IllegalArgumentException("Не найден файл словаря: " + resourceName);
+                throw new IllegalStateException("Не найден файл словаря: " + resourceName);
             }
             return load(in);
         } catch (IOException e) {
