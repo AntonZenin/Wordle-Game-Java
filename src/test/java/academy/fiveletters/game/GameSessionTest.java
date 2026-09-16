@@ -45,7 +45,7 @@ class GameSessionTest {
         session.recordAttempt("озеро");
 
         assertEquals(GameStatus.WIN, session.status());
-        assertThrows(IllegalArgumentException.class, () -> session.recordAttempt("арбуз"));
+        assertThrows(IllegalStateException.class, () -> session.recordAttempt("арбуз"));
     }
 
     @Test

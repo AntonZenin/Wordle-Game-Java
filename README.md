@@ -40,9 +40,13 @@
 ## Состояние проекта
 
 MR1: 12.09.26: Реализован словарь, классы Dictionary и DictionaryLoader а также тесты к словарю.  
-MR1: 15.09.26: Реализован случайный выбор слова с фиксируемым seed, класс WordPicker.
+MR1: 15.09.26: Реализован случайный выбор слова с фиксируемым seed, класс WordPicker.  
+MR1: 15.09.26: Реализована модель партии, классы GameService, GameSession.
 
 ## Структура
 
 - `dictionary/Dictionary` — неизменяемый словарь, валидирует слова в конструкторе
 - `dictionary/DictionaryLoader` — загрузка из `resources/dictionary.txt`, пропуск `#` и пустых строк
+- `game/WordPicker` — выбор слова через `new Random(seed)`, поэтому одинаковый seed даёт одинаковое слово
+- `game/GameSession` — партия: `answer`, `maxAttempts`, `attemptsUsed`, `attemptsHistory`, `status`
+- `game/GameService.startGame(dictionary, maxAttempts, seed)` — создание партии

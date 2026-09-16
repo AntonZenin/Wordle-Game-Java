@@ -60,7 +60,7 @@ public final class GameSession {
     public void recordAttempt(String guess) {
         Objects.requireNonNull(guess, "guess");
         if (isFinished()) {
-            throw new IllegalArgumentException("Игра завершена со статусом " + status);
+            throw new IllegalStateException("Игра уже завершена со статусом " + status);
         }
 
         String normalized = guess.strip().toLowerCase(Locale.ROOT);
