@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import academy.fiveletters.GameSettings;
 import academy.fiveletters.dictionary.Dictionary;
 import academy.fiveletters.dictionary.DictionaryLoader;
 import java.io.ByteArrayInputStream;
@@ -17,7 +18,6 @@ import org.junit.jupiter.api.Test;
 class DictionaryTest {
 
     private static final int MIN_WORDS = 50;
-    private static final int WORD_LENGTH = 5;
 
     @Test
     @DisplayName("Словарь содержит не меньше 50 слов")
@@ -35,7 +35,7 @@ class DictionaryTest {
         Dictionary dictionary = DictionaryLoader.loadDefault();
 
         for (String word : dictionary.words()) {
-            assertEquals(WORD_LENGTH, word.length(), "Неверная длина слова: " + word);
+            assertEquals(GameSettings.WORD_LENGTH, word.length(), "Неверная длина слова: " + word);
         }
     }
 

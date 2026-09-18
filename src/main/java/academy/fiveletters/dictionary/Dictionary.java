@@ -1,5 +1,6 @@
 package academy.fiveletters.dictionary;
 
+import academy.fiveletters.GameSettings;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -8,7 +9,6 @@ import java.util.Objects;
 
 public final class Dictionary {
 
-    public static final int WORD_LENGTH = 5;
     private final List<String> words;
 
     public Dictionary(Collection<String> words) {
@@ -38,11 +38,11 @@ public final class Dictionary {
     }
 
     private static String normalize(String word) {
-        Objects.requireNonNull(word, "word");
         String result = word.strip().toLowerCase(Locale.ROOT);
 
-        if (result.length() != WORD_LENGTH) {
-            throw new IllegalArgumentException("Слово должно состоять из " + WORD_LENGTH + " букв: " + word);
+        if (result.length() != GameSettings.WORD_LENGTH) {
+            throw new IllegalArgumentException(
+                    "Слово должно состоять из " + GameSettings.WORD_LENGTH + " букв: " + word);
         }
         for (int i = 0; i < result.length(); i++) {
             if (!Character.isLetter(result.charAt(i))) {

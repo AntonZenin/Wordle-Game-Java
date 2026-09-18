@@ -3,6 +3,7 @@ package academy.fiveletters.mandatory.mr1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import academy.fiveletters.GameSettings;
 import academy.fiveletters.dictionary.Dictionary;
 import academy.fiveletters.dictionary.DictionaryLoader;
 import academy.fiveletters.game.GameService;
@@ -16,7 +17,6 @@ import org.junit.jupiter.api.Test;
 @DisplayName("MR1. Воспроизводимость по seed")
 class SeedTest {
 
-    private static final int MAX_ATTEMPTS = 6;
     private static final long FIXED_SEED = 42L;
     private static final int SEEDS_TO_TRY = 100;
 
@@ -24,8 +24,8 @@ class SeedTest {
     @DisplayName("Одинаковый seed даёт одинаковое загаданное слово")
     void sameSeedProducesSameAnswer() {
         Dictionary dictionary = DictionaryLoader.loadDefault();
-        GameSession first = GameService.startGame(dictionary, MAX_ATTEMPTS, FIXED_SEED);
-        GameSession second = GameService.startGame(dictionary, MAX_ATTEMPTS, FIXED_SEED);
+        GameSession first = GameService.startGame(dictionary, GameSettings.MAX_ATTEMPTS, FIXED_SEED);
+        GameSession second = GameService.startGame(dictionary, GameSettings.MAX_ATTEMPTS, FIXED_SEED);
 
         assertEquals(first.answer(), second.answer(), "Один seed даёт одно слово");
     }
@@ -37,7 +37,8 @@ class SeedTest {
 
         Set<String> answers = new HashSet<>();
         for (long seed = 0; seed < SEEDS_TO_TRY; seed++) {
-            answers.add(GameService.startGame(dictionary, MAX_ATTEMPTS, seed).answer());
+            answers.add(GameService.startGame(dictionary, GameSettings.MAX_ATTEMPTS, seed)
+                    .answer());
         }
 
         assertTrue(answers.size() > 1, "На " + SEEDS_TO_TRY + " разных seeds выпало одно слово");

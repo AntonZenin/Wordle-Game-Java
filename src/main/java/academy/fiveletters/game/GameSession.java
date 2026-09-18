@@ -1,6 +1,6 @@
 package academy.fiveletters.game;
 
-import academy.fiveletters.dictionary.Dictionary;
+import academy.fiveletters.GameSettings;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -17,9 +17,9 @@ public final class GameSession {
         Objects.requireNonNull(answer, "answer");
 
         String normalized = answer.strip().toLowerCase(Locale.ROOT);
-        if (normalized.length() != Dictionary.WORD_LENGTH) {
+        if (normalized.length() != GameSettings.WORD_LENGTH) {
             throw new IllegalArgumentException(
-                    "Слово должно состоять из " + Dictionary.WORD_LENGTH + " букв: " + answer);
+                    "Слово должно состоять из " + GameSettings.WORD_LENGTH + " букв: " + answer);
         }
         if (maxAttempts <= 0) {
             throw new IllegalArgumentException("maxAttempts должно быть > 0");

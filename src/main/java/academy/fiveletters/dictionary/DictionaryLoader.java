@@ -1,5 +1,6 @@
 package academy.fiveletters.dictionary;
 
+import academy.fiveletters.GameSettings;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,13 +12,12 @@ import java.util.List;
 import java.util.Objects;
 
 public final class DictionaryLoader {
-    private static final String DEFAULT_RESOURCE = "/dictionary.txt";
     private static final String COMMENT_PREFIX = "#";
 
     private DictionaryLoader() {}
 
     public static Dictionary loadDefault() {
-        return load(DEFAULT_RESOURCE);
+        return load(GameSettings.DEFAULT_RESOURCE);
     }
 
     public static Dictionary load(String resourceName) {
@@ -34,7 +34,6 @@ public final class DictionaryLoader {
     }
 
     public static Dictionary load(InputStream in) throws IOException {
-        Objects.requireNonNull(in, "in");
         List<String> words = new ArrayList<>();
 
         BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
