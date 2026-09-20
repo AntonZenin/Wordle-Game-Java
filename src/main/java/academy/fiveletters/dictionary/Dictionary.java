@@ -1,10 +1,10 @@
 package academy.fiveletters.dictionary;
 
 import academy.fiveletters.GameSettings;
+import academy.fiveletters.Words;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 
 public final class Dictionary {
@@ -34,21 +34,24 @@ public final class Dictionary {
 
     public boolean contains(String word) {
         Objects.requireNonNull(word, "word");
-        return words.contains(word.strip().toLowerCase(Locale.ROOT));
+        return words.contains(Words.normalize(word));
     }
 
     private static String normalize(String word) {
-        String result = word.strip().toLowerCase(Locale.ROOT);
+        String result = Words.normalize(word);
 
         if (result.length() != GameSettings.WORD_LENGTH) {
             throw new IllegalArgumentException(
                     "Слово должно состоять из " + GameSettings.WORD_LENGTH + " букв: " + word);
         }
-        for (int i = 0; i < result.length(); i++) {
+        if (!Words.isAllLetters(result)) {
+            throw new IllegalArgumentException("Слово должно состоять только из букв: " + word);
+        }
+        /*for (int i = 0; i < result.length(); i++) {
             if (!Character.isLetter(result.charAt(i))) {
                 throw new IllegalArgumentException("Слово должно состоять только из букв: " + word);
             }
-        }
+        }*/
         return result;
     }
 }
