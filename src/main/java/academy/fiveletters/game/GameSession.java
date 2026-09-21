@@ -1,6 +1,7 @@
 package academy.fiveletters.game;
 
 import academy.fiveletters.GameSettings;
+import academy.fiveletters.Words;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -63,7 +64,7 @@ public final class GameSession {
             throw new IllegalStateException("Игра уже завершена со статусом " + status);
         }
 
-        String normalized = guess.strip().toLowerCase(Locale.ROOT);
+        String normalized = Words.normalize(guess);
         attemptsHistory.add(normalized);
 
         if (normalized.equals(answer)) {
