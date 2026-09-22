@@ -34,8 +34,8 @@ public final class GameSession {
         this.maxAttempts = maxAttempts;
     }
 
-    public Dictionary dictionary() {
-        return dictionary;
+    public boolean allowsWord(String word) {
+        return dictionary.contains(word);
     }
 
     public String answer() {
