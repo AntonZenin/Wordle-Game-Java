@@ -60,4 +60,4 @@ MR2: 22.09.26: Добавлен метод applyGuess для проверки п
 - `Words` - вынесение общих операций над словами     
 - `game/GuessValidator` - проверка ввода игрока    
 - `game/LetterMatcher` - двойной проход по буквам  
-- `game/GameService.applyGuess(session, guess) - проверка попытки  
+- `game/GameService.applyGuess(session, guess)` - проверка попытки  
