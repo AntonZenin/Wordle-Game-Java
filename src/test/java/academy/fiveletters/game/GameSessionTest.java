@@ -66,4 +66,11 @@ class GameSessionTest {
         assertEquals(GameStatus.LOSE, session.status());
         assertEquals(2, session.attemptsUsed());
     }
+
+    @Test
+    @DisplayName("Слово не из словаря отклоняется")
+    void answerMustBeFromDictionary() {
+        assertThrows(
+                IllegalArgumentException.class, () -> new GameSession(DICTIONARY, "ааааа", GameSettings.MAX_ATTEMPTS));
+    }
 }
