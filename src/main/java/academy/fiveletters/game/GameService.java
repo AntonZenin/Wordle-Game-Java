@@ -17,7 +17,6 @@ public final class GameService {
         return new GameSession(dictionary, answer, maxAttempts);
     }
 
-    // проверка попытки
     public static GuessResult applyGuess(GameSession session, String guess) {
         String normalized = Words.normalize(guess);
 
