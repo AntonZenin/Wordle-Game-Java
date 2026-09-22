@@ -17,7 +17,9 @@ public final class GuessValidator {
         if (!Words.isAllLetters(normalizedGuess)) {
             return Optional.of(GuessError.NOT_LETTERS);
         }
-        // TODO ADD NOT_IN_DICTIONARY
+        if (!session.dictionary().contains(normalizedGuess)) {
+            return Optional.of(GuessError.NOT_IN_DICTIONARY);
+        }
         return Optional.empty();
     }
 }

@@ -47,11 +47,6 @@ public final class Dictionary {
         if (!Words.isAllLetters(result)) {
             throw new IllegalArgumentException("Слово должно состоять только из букв: " + word);
         }
-        /*for (int i = 0; i < result.length(); i++) {
-            if (!Character.isLetter(result.charAt(i))) {
-                throw new IllegalArgumentException("Слово должно состоять только из букв: " + word);
-            }
-        }*/
         return result;
     }
 }
