@@ -1,4 +1,4 @@
-package academy.fiveletters;
+package academy.fiveletters.core;
 
 import java.util.Locale;
 

@@ -1,7 +1,7 @@
 package academy.fiveletters.game;
 
-import academy.fiveletters.GameSettings;
-import academy.fiveletters.Words;
+import academy.fiveletters.core.GameSettings;
+import academy.fiveletters.core.Words;
 import academy.fiveletters.dictionary.Dictionary;
 import java.util.ArrayList;
 import java.util.List;

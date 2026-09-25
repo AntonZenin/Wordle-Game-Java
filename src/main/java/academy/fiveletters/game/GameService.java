@@ -1,6 +1,6 @@
 package academy.fiveletters.game;
 
-import academy.fiveletters.Words;
+import academy.fiveletters.core.Words;
 import academy.fiveletters.dictionary.Dictionary;
 import java.util.List;
 import java.util.Objects;
