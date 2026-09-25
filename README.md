@@ -48,7 +48,8 @@ MR2: 21.09.26: Добавлен интерфейс GuessResult - попытка 
 MR2: 21.09.26: Добавлен класс LetterMatcher и реализован двойной проход по буквам.  
 MR2: 22.09.26: Добавлен метод applyGuess для проверки попытки, а также обязательные тесты.  
 MR3: 24.09.26: Добавлен класс ConsoleFormatter для вывода информации в консоли.    
-MR2: 25.09.26: Перенесены общие классы Words и GameSettings в отдельную папку core (fix).    
+MR2: 25.09.26: Перенесены общие классы Words и GameSettings в отдельную папку core (fix).  
+MR3: 25.09.26: Добавлен класс Menu для отображения меню игры.      
 
 ## Структура
 
@@ -63,4 +64,5 @@ MR2: 25.09.26: Перенесены общие классы Words и GameSetting
 - `game/GuessValidator` - проверка ввода игрока    
 - `game/LetterMatcher` - двойной проход по буквам  
 - `game/GameService.applyGuess(session, guess)` - проверка попытки   
-- `cli/ConsoleFormatter` - вывод информации в консоли   
+- `cli/ConsoleFormatter` - вывод информации в консоли  
+- `cli/Menu` - меню игры     
