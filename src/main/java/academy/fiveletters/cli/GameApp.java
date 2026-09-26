@@ -31,7 +31,7 @@ public final class GameApp {
         while (true) {
             Optional<Menu.Choice> choice = menu.ask();
             if (choice.isEmpty() || choice.get() == Menu.Choice.EXIT) {
-                out.println("До встречи!");
+                out.println("\nДо встречи!");
                 return;
             }
             playOneGame();
