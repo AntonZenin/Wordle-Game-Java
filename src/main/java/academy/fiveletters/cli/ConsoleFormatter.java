@@ -26,7 +26,7 @@ public final class ConsoleFormatter {
     public static String formatOutcome(GameSession session) {
         return switch (session.status()) {
             case WIN -> "Победа! Слово угадано за " + session.attemptsUsed() + " попытки";
-            case LOSE -> "Неудача. Загаданное слво: " + session.answer();
+            case LOSE -> "Неудача. Загаданное слово: " + session.answer();
             case IN_PROGRESS -> throw new IllegalArgumentException("Партия ещё не завершена");
         };
     }
