@@ -39,6 +39,7 @@ public final class GameApp {
     }
 
     private void playOneGame() {
+        System.out.println("\nDEBUG seed=" + seed);
         GameSession session = GameService.startGame(dictionary, GameSettings.MAX_ATTEMPTS, seed);
         seed++;
 

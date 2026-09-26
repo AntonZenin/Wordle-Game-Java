@@ -30,6 +30,7 @@ public final class Main {
         }
 
         long seed = arguments.seed().orElseGet(System::nanoTime);
+        System.out.println("\nDEBUG seed=" + seed);
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         new GameApp(dictionary, seed, scanner, out).run();
     }
