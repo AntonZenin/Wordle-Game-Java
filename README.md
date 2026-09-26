@@ -74,3 +74,8 @@ MR3: 27.09.26: Добавлены тесты для ConsoleFormatter.
 - `cli/GameApp` - основной цикл игры  
 - `cli/CliArguments` - аргументы запуска    
 - `cli/CheckMode` - режим автопроверки     
+
+## Запуск
+
+- `.\gradlew.bat run --args="check --answer озеро --guess арбуз"` - запуск режима проверки.  
+- `.\gradlew.bat run` - запуск игры.  
