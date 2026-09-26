@@ -11,7 +11,8 @@ import org.slf4j.LoggerFactory;
 
 /** Точка входа в игру «5 букв». */
 public final class Main {
-    private static final long SEED = 42L;
+    // private static final long SEED = 42L;
+    private static final long SEED = 53L;
 
     private static final Logger LOG = LoggerFactory.getLogger(Main.class);
 
