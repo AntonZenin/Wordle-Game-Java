@@ -5,6 +5,7 @@ import academy.fiveletters.dictionary.Dictionary;
 import academy.fiveletters.game.GameService;
 import academy.fiveletters.game.GameSession;
 import academy.fiveletters.game.GuessResult;
+import academy.fiveletters.game.PlayerStatistics;
 import java.io.PrintStream;
 import java.util.Optional;
 import java.util.Scanner;
@@ -17,6 +18,7 @@ public final class GameApp {
     private final Menu menu;
 
     private long seed;
+    private final PlayerStatistics statistics = new PlayerStatistics();
 
     public GameApp(Dictionary dictionary, long seed, Scanner scanner, PrintStream out) {
         this.dictionary = dictionary;
@@ -31,12 +33,26 @@ public final class GameApp {
 
         while (true) {
             Optional<Menu.Choice> choice = menu.ask();
-            if (choice.isEmpty() || choice.get() == Menu.Choice.EXIT) {
-                out.println("До встречи!");
+            if (choice.isEmpty()) {
+                finish();
                 return;
             }
-            playOneGame();
+            switch (choice.get()) {
+                case NEW_GAME -> playOneGame();
+                case STATISTICS -> out.println(ConsoleFormatter.formatStatistics(statistics));
+                case EXIT -> {
+                    finish();
+                    return;
+                }
+            }
         }
+    }
+
+    private void finish() {
+        if (statistics.gamesPlayed() > 0) {
+            out.println(ConsoleFormatter.formatStatistics(statistics));
+        }
+        out.println("До встречи!");
     }
 
     private void playOneGame() {
@@ -66,5 +82,6 @@ public final class GameApp {
             }
         }
         out.println(ConsoleFormatter.formatOutcome(session));
+        statistics.record(session);
     }
 }
