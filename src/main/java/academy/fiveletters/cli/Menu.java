@@ -8,11 +8,14 @@ public final class Menu {
     public enum Choice {
         NEW_GAME,
 
+        STATISTICS,
+
         EXIT
     }
 
     private static final String NEW_GAME_COMMAND = "1";
     private static final String EXIT_COMMAND = "2";
+    private static final String STATISTICS_COMMAND = "3";
 
     private final Scanner scanner;
     private final PrintStream out;
@@ -28,6 +31,7 @@ public final class Menu {
             out.println("Меню:");
             out.println(" " + NEW_GAME_COMMAND + " - новая игра");
             out.println(" " + EXIT_COMMAND + " - выход");
+            out.println(" " + STATISTICS_COMMAND + " - статистика");
             out.print("Выберите пункт: ");
 
             if (!scanner.hasNextLine()) {
@@ -41,6 +45,9 @@ public final class Menu {
                 }
                 case EXIT_COMMAND -> {
                     return Optional.of(Choice.EXIT);
+                }
+                case STATISTICS_COMMAND -> {
+                    return Optional.of(Choice.STATISTICS);
                 }
                 default -> out.println("Неверный пункт, введите " + NEW_GAME_COMMAND + " или " + EXIT_COMMAND);
             }
