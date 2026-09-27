@@ -20,6 +20,7 @@ public final class GameApp {
 
     public GameApp(Dictionary dictionary, long seed, Scanner scanner, PrintStream out) {
         this.dictionary = dictionary;
+        this.seed = seed;
         this.scanner = scanner;
         this.out = out;
         this.menu = new Menu(scanner, out);
