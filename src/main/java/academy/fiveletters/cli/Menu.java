@@ -49,7 +49,9 @@ public final class Menu {
                 case STATISTICS_COMMAND -> {
                     return Optional.of(Choice.STATISTICS);
                 }
-                default -> out.println("Неверный пункт, введите " + NEW_GAME_COMMAND + " или " + EXIT_COMMAND);
+                default ->
+                    out.println("Неверный пункт, введите " + NEW_GAME_COMMAND + ", " + EXIT_COMMAND + " или "
+                            + STATISTICS_COMMAND);
             }
         }
     }
