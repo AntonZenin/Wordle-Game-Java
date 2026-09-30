@@ -1,5 +1,13 @@
 package academy.fiveletters;
 
+import academy.fiveletters.cli.CheckMode;
+import academy.fiveletters.cli.CliArguments;
+import academy.fiveletters.cli.GameApp;
+import academy.fiveletters.dictionary.Dictionary;
+import academy.fiveletters.dictionary.DictionaryLoader;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,8 +21,16 @@ public final class Main {
     public static void main(String[] args) {
         LOG.debug("Аргументы запуска: {}", String.join(" ", args));
 
-        // TODO: запустить игру.
-        System.out.println("«5 букв» — шаблон проекта Т-Академии.");
-        System.out.println("Игра ещё не реализована. Начни с README.");
+        Dictionary dictionary = DictionaryLoader.loadDefault();
+        CliArguments arguments = CliArguments.parse(args);
+        PrintStream out = new PrintStream(System.out, true, StandardCharsets.UTF_8);
+
+        if (CliArguments.isCheckMode(args)) {
+            System.exit(CheckMode.run(dictionary, arguments, out));
+        }
+
+        long seed = arguments.seed().orElseGet(System::nanoTime);
+        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
+        new GameApp(dictionary, seed, scanner, out).run();
     }
 }
