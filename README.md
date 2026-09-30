@@ -42,7 +42,12 @@
 MR1: 12.09.26: Реализован словарь, классы Dictionary и DictionaryLoader а также тесты к словарю.  
 MR1: 15.09.26: Реализован случайный выбор слова с фиксируемым seed, класс WordPicker.  
 MR1: 15.09.26: Реализована модель партии, классы GameService, GameSession.  
-MR1: 18.09.26: Добавлен класс GameSettings с основными настроками игры (fix).  
+MR1: 18.09.26: Добавлен класс GameSettings с основными настроками игры (fix).   
+MR2: 21.09.26: Добавлен класс Words для операций над словами, вынесена некоторая общая логика. Добавлены enum: причины отказа и статусы букв, и класс валидации.  
+MR2: 21.09.26: Добавлен интерфейс GuessResult - попытка принимается, либо отклоняется.    
+MR2: 21.09.26: Добавлен класс LetterMatcher и реализован двойной проход по буквам.  
+MR2: 22.09.26: Добавлен метод applyGuess для проверки попытки, а также обязательные тесты.  
+MR2: 25.09.26: Перенесены общие классы Words и GameSettings в отдельную папку core (fix).      
 
 ## Структура
 
@@ -51,3 +56,9 @@ MR1: 18.09.26: Добавлен класс GameSettings с основными н
 - `game/WordPicker` — выбор слова через `new Random(seed)`, поэтому одинаковый seed даёт одинаковое слово
 - `game/GameSession` — партия: `answer`, `maxAttempts`, `attemptsUsed`, `attemptsHistory`, `status`
 - `game/GameService.startGame(dictionary, maxAttempts, seed)` — создание партии
+- `game/GuessResult` - интерфейс: результат примененния попытки(отклонена/учтена)  
+- `core/GameSettings` - основные настройки игры    
+- `core/Words` - вынесение общих операций над словами     
+- `game/GuessValidator` - проверка ввода игрока    
+- `game/LetterMatcher` - двойной проход по буквам  
+- `game/GameService.applyGuess(session, guess)` - проверка попытки  

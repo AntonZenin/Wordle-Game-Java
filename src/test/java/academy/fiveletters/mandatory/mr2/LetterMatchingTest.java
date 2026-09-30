@@ -1,8 +1,10 @@
 package academy.fiveletters.mandatory.mr2;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.Disabled;
+import academy.fiveletters.game.LetterMatcher;
+import academy.fiveletters.game.LetterStatus;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -10,31 +12,31 @@ import org.junit.jupiter.api.Test;
 @DisplayName("MR2. Проверка букв")
 class LetterMatchingTest {
 
+    private static final LetterStatus HIT = LetterStatus.CORRECT;
+    private static final LetterStatus MOVED = LetterStatus.PRESENT;
+    private static final LetterStatus MISS = LetterStatus.ABSENT;
+
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Базовый случай: загадано \"озеро\", ввод \"арбуз\" -> ❌🟡❌❌🟡")
     void basicCase() {
-        fail("Тест не реализован");
+        assertEquals(List.of(MISS, MOVED, MISS, MISS, MOVED), LetterMatcher.match("озеро", "арбуз"));
     }
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Полное совпадение: загадано \"озеро\", ввод \"озеро\" -> ✅✅✅✅✅")
     void exactMatch() {
-        fail("Тест не реализован");
+        assertEquals(List.of(HIT, HIT, HIT, HIT, HIT), LetterMatcher.match("озеро", "озеро"));
     }
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Повторяющиеся буквы: загадано \"сорок\", ввод \"оооом\" -> ❌✅❌✅❌")
     void repeatedLettersAreNotDoubleCounted() {
-        fail("Тест не реализован");
+        assertEquals(List.of(MISS, HIT, MISS, HIT, MISS), LetterMatcher.match("сорок", "оооом"));
     }
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Ни одна буква не подошла: все позиции ❌")
     void noMatchingLetters() {
-        fail("Тест не реализован");
+        assertEquals(List.of(MISS, MISS, MISS, MISS, MISS), LetterMatcher.match("озеро", "штамп"));
     }
 }

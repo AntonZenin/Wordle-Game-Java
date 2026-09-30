@@ -3,7 +3,7 @@ package academy.fiveletters.mandatory.mr1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import academy.fiveletters.GameSettings;
+import academy.fiveletters.core.GameSettings;
 import academy.fiveletters.dictionary.Dictionary;
 import academy.fiveletters.dictionary.DictionaryLoader;
 import academy.fiveletters.game.GameService;

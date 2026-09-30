@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import academy.fiveletters.GameSettings;
+import academy.fiveletters.core.GameSettings;
 import academy.fiveletters.dictionary.Dictionary;
 import academy.fiveletters.dictionary.DictionaryLoader;
 import java.io.ByteArrayInputStream;
