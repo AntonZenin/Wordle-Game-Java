@@ -32,6 +32,5 @@ public final class Main {
         long seed = arguments.seed().orElseGet(System::nanoTime);
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         new GameApp(dictionary, seed, scanner, out).run();
-        // TODO add this project to my GitHub with the history of all commits
     }
 }
